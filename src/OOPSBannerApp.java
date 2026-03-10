@@ -1,96 +1,34 @@
-public class OOPSBannerApp{
-	public static void main(String[]args){
-		System.out.println("OOPS");
-		OOPSBannerApp o1=new OOPSBannerApp();
-		o1.UC3();
-	}
-	public void UC3(){
-		System.out.println(String.join("    ","*****","    ","*****","    ","*****","    ","*****"));
-		System.out.println(String.join("    ","*   *","    ","*   *","    ","*   *","    ","*    "));
-		System.out.println(String.join("    ","*   *","    ","*   *","    ","*****","    ","*****"));	
-		System.out.println(String.join("    ","*   *","    ","*   *","    ","*    ","    ","    *"));
-		System.out.println(String.join("    ","*   *","    ","*   *","    ","*    ","    ","    *"));
-		System.out.println(String.join("    ","*****","    ","*****","    ","*    ","    ","*****"));
-	}
-}
-
-public class OOPSBannerApp {
-    public static void main(String[] args) {
-		OOPSBannerApp o1=new OOPSBannerApp();
-		o1.UC4();
-	}
-	public void  UC4(){
-        String[] O = {
-                " *** ",
-                "*   *",
-                "*   *",
-                "*   *",
-                "*   *",
-                " *** "
-        };
-
-        String[] P = {
-                "**** ",
-                "*   *",
-                "**** ",
-                "*    ",
-                "*    ",
-                "*    "
-        };
-		String[] S = {
-                " ****",
-                "*    ",
-                " *** ",
-                "    *",
-                "*   *",
-                " *** "
-        };
-        for (int i = 0; i < O.length; i++) {
-            System.out.println(O[i] + "   " +
-                               O[i] + "   " +
-                               P[i] + "   " +
-                               S[i]);
-        }
-    }
-}
-
+import java.util.HashMap;
+import java.util.Map;
 public class OOPSBannerApp {
 
-    public static void main(String[] args) {
-		OOPSBannerApp o1=new OOPSBannerApp();
-		o1.UC5();
-	}
-	public void UC5(){
-		String[] banner = {
-			String.join("    ","*****","    ","*****","    ","*****","    ","*****"),
-			String.join("    ","*   *","    ","*   *","    ","*   *","    ","*    "),
-			String.join("    ","*   *","    ","*   *","    ","*****","    ","*****"),	
-			String.join("    ","*   *","    ","*   *","    ","*    ","    ","    *"),
-			String.join("    ","*   *","    ","*   *","    ","*    ","    ","    *"),
-			String.join("    ","*****","    ","*****","    ","*    ","    ","*****")
-        };
-        for (String line : banner) {
-            System.out.println(line);
+    // Static inner class
+    static class CharacterPatternMap {
+
+        private char character;
+        private String[] pattern;
+
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        public char getCharacter() {
+            return character;
+        }
+
+        public String[] getPattern() {
+            return pattern;
         }
     }
-}
 
-public class OOPSBannerApp {
     public static void main(String[] args) {
-        String[] O = getO();
-        String[] P = getP();
-        String[] S = getS();
 
-        // Render banner row by row
-        for (int i = 0; i < O.length; i++) {
-            System.out.println(
-                    String.join("   ",
-                            O[i], O[i], P[i], S[i])
-            );
-        }
-    }
-    public static String[] getO() {
-        return new String[]{
+        // Centralized pattern storage
+        Map<Character, String[]> patternMap = new HashMap<>();
+
+        // Create pattern objects
+        CharacterPatternMap O = new CharacterPatternMap('O', new String[]{
                 " ***** ",
                 "*     *",
                 "*     *",
@@ -98,10 +36,9 @@ public class OOPSBannerApp {
                 "*     *",
                 "*     *",
                 " ***** "
-        };
-    }
-    public static String[] getP() {
-        return new String[]{
+        });
+
+        CharacterPatternMap P = new CharacterPatternMap('P', new String[]{
                 " ***** ",
                 "*     *",
                 " ***** ",
@@ -109,10 +46,9 @@ public class OOPSBannerApp {
                 "*      ",
                 "*      ",
                 "*      "
-        };
-    }
-    public static String[] getS() {
-        return new String[]{
+        });
+
+        CharacterPatternMap S = new CharacterPatternMap('S', new String[]{
                 " ***** ",
                 "*      ",
                 " ***** ",
@@ -120,6 +56,26 @@ public class OOPSBannerApp {
                 "      *",
                 "*     *",
                 " ***** "
-        };
+        });
+
+        // Store in map
+        patternMap.put(O.getCharacter(), O.getPattern());
+        patternMap.put(P.getCharacter(), P.getPattern());
+        patternMap.put(S.getCharacter(), S.getPattern());
+
+        String word = "OOPS";
+
+        // Render banner
+        for (int row = 0; row < 7; row++) {
+
+            StringBuilder line = new StringBuilder();
+
+            for (char ch : word.toCharArray()) {
+                String[] pattern = patternMap.get(ch);
+                line.append(pattern[row]).append("   ");
+            }
+
+            System.out.println(line);
+        }
     }
 }
