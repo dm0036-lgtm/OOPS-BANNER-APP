@@ -1,34 +1,23 @@
 import java.util.HashMap;
 import java.util.Map;
+
 public class OOPSBannerApp {
-
-    // Static inner class
-    static class CharacterPatternMap {
-
-        private char character;
-        private String[] pattern;
-
-        public CharacterPatternMap(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
-
-        public char getCharacter() {
-            return character;
-        }
-
-        public String[] getPattern() {
-            return pattern;
-        }
-    }
 
     public static void main(String[] args) {
 
-        // Centralized pattern storage
-        Map<Character, String[]> patternMap = new HashMap<>();
+        Map<Character, String[]> patternMap = initializePatterns();
 
-        // Create pattern objects
-        CharacterPatternMap O = new CharacterPatternMap('O', new String[]{
+        String word = "OOPS";
+
+        renderBanner(word, patternMap);
+    }
+
+    // Initialize all character patterns
+    private static Map<Character, String[]> initializePatterns() {
+
+        Map<Character, String[]> map = new HashMap<>();
+
+        map.put('O', new String[]{
                 " ***** ",
                 "*     *",
                 "*     *",
@@ -38,7 +27,7 @@ public class OOPSBannerApp {
                 " ***** "
         });
 
-        CharacterPatternMap P = new CharacterPatternMap('P', new String[]{
+        map.put('P', new String[]{
                 " ***** ",
                 "*     *",
                 " ***** ",
@@ -48,7 +37,7 @@ public class OOPSBannerApp {
                 "*      "
         });
 
-        CharacterPatternMap S = new CharacterPatternMap('S', new String[]{
+        map.put('S', new String[]{
                 " ***** ",
                 "*      ",
                 " ***** ",
@@ -58,21 +47,25 @@ public class OOPSBannerApp {
                 " ***** "
         });
 
-        // Store in map
-        patternMap.put(O.getCharacter(), O.getPattern());
-        patternMap.put(P.getCharacter(), P.getPattern());
-        patternMap.put(S.getCharacter(), S.getPattern());
+        return map;
+    }
 
-        String word = "OOPS";
+    // Render banner dynamically
+    private static void renderBanner(String word, Map<Character, String[]> patternMap) {
 
-        // Render banner
-        for (int row = 0; row < 7; row++) {
+        int height = 7; // number of rows in each character
+
+        for (int row = 0; row < height; row++) {
 
             StringBuilder line = new StringBuilder();
 
             for (char ch : word.toCharArray()) {
+
                 String[] pattern = patternMap.get(ch);
-                line.append(pattern[row]).append("   ");
+
+                if (pattern != null) {
+                    line.append(pattern[row]).append("   ");
+                }
             }
 
             System.out.println(line);
